@@ -46,8 +46,12 @@ lake build
 
 `lake build` finishes without errors or warnings with Lean 4.36.0 and Mathlib at the commit pinned
 in `lake-manifest.json`, which is the tag `v4.36.0`. That build used an already compiled Mathlib,
-so `lake exe cache get` was not exercised. If lake objects to `lake-manifest.json`, delete it and
-run `lake update`.
+so `lake exe cache get` was not exercised in that run.
+
+Keep the tracked `lake-manifest.json` for a reproduction. Check `lean-toolchain` and
+the installed Lean version before you change the dependencies. If you need to test a
+dependency update, use a separate copy and record the manifest diff. Report that build
+separately from the run with the pinned dependencies.
 
 ## What is proved
 
