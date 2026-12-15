@@ -212,12 +212,19 @@ To lock real coins, follow "How to spend" in the
 **Secrets and one use.** `lock.json` holds the secrets. It is written with mode 600; never commit it or send it. A
 lock is spent once. The tools refuse a second, different spend, which would show more openings.
 
-## The Lean formalization
+## Reproduce the two Lean builds
+
+The two projects have separate build directories. Both use Lean 4.36.0. Keep each tracked `lake-manifest.json` in place. Run each command from the repository root.
+
+| Project | Dependency to check | Command |
+| --- | --- | --- |
+| [Counting and algebra](pqsb-lean/README.md) | [Mathlib at `fc4f59e`](pqsb-lean/lake-manifest.json) | `(cd pqsb-lean && lake exe cache get && lake build)` |
+| [Introspection](Paper/introspection-lean/README.md) | [VCVio at `341b29d`](Paper/introspection-lean/lake-manifest.json) | `(cd Paper/introspection-lean && lake build)` |
+
+The first build can use the Mathlib binary cache. The initial run requires access to the dependencies. After the second build, inspect the theorem type and the axiom dependencies separately.
 
 ```sh
-cd pqsb-lean
-lake exe cache get    # prebuilt Mathlib
-lake build
+(cd Paper/introspection-lean && lake env lean Audit.lean)
 ```
 
-[`pqsb-lean/README.md`](pqsb-lean/README.md) maps each result of the paper to its Lean theorem.
+The [audit file](Paper/introspection-lean/Audit.lean) prints the declarations that it checks. Record its output separately from the build log. `git diff -- pqsb-lean/lake-manifest.json Paper/introspection-lean/lake-manifest.json` shows any changes to the pinned dependencies.
